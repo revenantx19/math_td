@@ -1,0 +1,424 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "difficulty": "easy",
+      "text": "Сколько будет 7 × 8?",
+      "options": ["54", "56", "58", "64"],
+      "correct": 1
+    },
+    {
+      "id": 2,
+      "difficulty": "easy",
+      "text": "15% от 200 равно:",
+      "options": ["25", "30", "35", "40"],
+      "correct": 1
+    },
+    {
+      "id": 3,
+      "difficulty": "easy",
+      "text": "144 ÷ 12 = ?",
+      "options": ["10", "11", "12", "13"],
+      "correct": 2
+    },
+    {
+      "id": 4,
+      "difficulty": "easy",
+      "text": "3/4 + 1/8 = ?",
+      "options": ["4/12", "7/8", "1", "5/8"],
+      "correct": 1
+    },
+    {
+      "id": 5,
+      "difficulty": "easy",
+      "text": "Сколько будет 25 × 4?",
+      "options": ["90", "95", "100", "105"],
+      "correct": 2
+    },
+    {
+      "id": 6,
+      "difficulty": "easy",
+      "text": "Найдите 20% от 150:",
+      "options": ["25", "28", "30", "35"],
+      "correct": 2
+    },
+    {
+      "id": 7,
+      "difficulty": "easy",
+      "text": "Сколько будет 9 × 9?",
+      "options": ["72", "81", "84", "90"],
+      "correct": 1
+    },
+    {
+      "id": 8,
+      "difficulty": "easy",
+      "text": "1/2 + 1/4 = ?",
+      "options": ["2/6", "1/3", "3/4", "2/4"],
+      "correct": 2
+    },
+    {
+      "id": 9,
+      "difficulty": "easy",
+      "text": "Сколько будет 13 × 7?",
+      "options": ["81", "84", "91", "98"],
+      "correct": 2
+    },
+    {
+      "id": 10,
+      "difficulty": "easy",
+      "text": "250 ÷ 5 = ?",
+      "options": ["45", "48", "50", "55"],
+      "correct": 2
+    },
+    {
+      "id": 11,
+      "difficulty": "easy",
+      "text": "5% от 400 равно:",
+      "options": ["15", "20", "25", "30"],
+      "correct": 1
+    },
+    {
+      "id": 12,
+      "difficulty": "easy",
+      "text": "Сколько будет 6 × 12?",
+      "options": ["68", "70", "72", "76"],
+      "correct": 2
+    },
+    {
+      "id": 13,
+      "difficulty": "easy",
+      "text": "2/3 от 90 равно:",
+      "options": ["54", "60", "63", "66"],
+      "correct": 1
+    },
+    {
+      "id": 14,
+      "difficulty": "easy",
+      "text": "Сколько будет 16 × 5?",
+      "options": ["70", "75", "80", "85"],
+      "correct": 2
+    },
+    {
+      "id": 15,
+      "difficulty": "easy",
+      "text": "196 ÷ 4 = ?",
+      "options": ["46", "47", "48", "49"],
+      "correct": 3
+    },
+    {
+      "id": 16,
+      "difficulty": "easy",
+      "text": "Сколько будет 11 × 11?",
+      "options": ["111", "121", "112", "122"],
+      "correct": 1
+    },
+    {
+      "id": 17,
+      "difficulty": "easy",
+      "text": "50% от 360 равно:",
+      "options": ["160", "170", "180", "190"],
+      "correct": 2
+    },
+    {
+      "id": 18,
+      "difficulty": "easy",
+      "text": "3/5 + 1/5 = ?",
+      "options": ["3/10", "4/5", "4/10", "2/5"],
+      "correct": 1
+    },
+    {
+      "id": 19,
+      "difficulty": "easy",
+      "text": "Сколько будет 8 × 15?",
+      "options": ["110", "115", "120", "125"],
+      "correct": 2
+    },
+    {
+      "id": 20,
+      "difficulty": "easy",
+      "text": "Периметр квадрата со стороной 7 см = ?",
+      "options": ["21 см", "28 см", "35 см", "49 см"],
+      "correct": 1
+    },
+    {
+      "id": 21,
+      "difficulty": "medium",
+      "text": "Решите: 2x + 5 = 17",
+      "options": ["x = 5", "x = 6", "x = 7", "x = 8"],
+      "correct": 1
+    },
+    {
+      "id": 22,
+      "difficulty": "medium",
+      "text": "√144 = ?",
+      "options": ["10", "11", "12", "13"],
+      "correct": 2
+    },
+    {
+      "id": 23,
+      "difficulty": "medium",
+      "text": "3² + 4² = ?",
+      "options": ["25", "27", "49", "50"],
+      "correct": 0
+    },
+    {
+      "id": 24,
+      "difficulty": "medium",
+      "text": "Решите: 3x − 7 = 14",
+      "options": ["x = 6", "x = 7", "x = 8", "x = 9"],
+      "correct": 1
+    },
+    {
+      "id": 25,
+      "difficulty": "medium",
+      "text": "2⁵ = ?",
+      "options": ["16", "32", "64", "128"],
+      "correct": 1
+    },
+    {
+      "id": 26,
+      "difficulty": "medium",
+      "text": "√225 = ?",
+      "options": ["13", "14", "15", "16"],
+      "correct": 2
+    },
+    {
+      "id": 27,
+      "difficulty": "medium",
+      "text": "Решите: 5x + 3 = 28",
+      "options": ["x = 4", "x = 5", "x = 6", "x = 7"],
+      "correct": 1
+    },
+    {
+      "id": 28,
+      "difficulty": "medium",
+      "text": "4³ = ?",
+      "options": ["48", "64", "128", "256"],
+      "correct": 1
+    },
+    {
+      "id": 29,
+      "difficulty": "medium",
+      "text": "Площадь круга с r = 5 (π ≈ 3): примерно...",
+      "options": ["45", "60", "75", "90"],
+      "correct": 2
+    },
+    {
+      "id": 30,
+      "difficulty": "medium",
+      "text": "Решите: 4x − 12 = 0",
+      "options": ["x = 2", "x = 3", "x = 4", "x = 6"],
+      "correct": 1
+    },
+    {
+      "id": 31,
+      "difficulty": "medium",
+      "text": "√81 + √16 = ?",
+      "options": ["11", "12", "13", "14"],
+      "correct": 2
+    },
+    {
+      "id": 32,
+      "difficulty": "medium",
+      "text": "5² − 3² = ?",
+      "options": ["14", "16", "20", "25"],
+      "correct": 1
+    },
+    {
+      "id": 33,
+      "difficulty": "medium",
+      "text": "Решите: 7x = 49",
+      "options": ["x = 5", "x = 6", "x = 7", "x = 8"],
+      "correct": 2
+    },
+    {
+      "id": 34,
+      "difficulty": "medium",
+      "text": "Какой процент составляет 40 от 160?",
+      "options": ["20%", "25%", "30%", "40%"],
+      "correct": 1
+    },
+    {
+      "id": 35,
+      "difficulty": "medium",
+      "text": "Решите: x/3 + 4 = 9",
+      "options": ["x = 12", "x = 15", "x = 18", "x = 21"],
+      "correct": 1
+    },
+    {
+      "id": 36,
+      "difficulty": "medium",
+      "text": "10³ = ?",
+      "options": ["100", "1000", "10000", "100000"],
+      "correct": 1
+    },
+    {
+      "id": 37,
+      "difficulty": "medium",
+      "text": "Решите: 2(x + 3) = 14",
+      "options": ["x = 3", "x = 4", "x = 5", "x = 7"],
+      "correct": 2
+    },
+    {
+      "id": 38,
+      "difficulty": "medium",
+      "text": "√36 × √4 = ?",
+      "options": ["8", "10", "12", "14"],
+      "correct": 2
+    },
+    {
+      "id": 39,
+      "difficulty": "medium",
+      "text": "Решите: 3x + 2x = 25",
+      "options": ["x = 4", "x = 5", "x = 6", "x = 7"],
+      "correct": 1
+    },
+    {
+      "id": 40,
+      "difficulty": "medium",
+      "text": "2⁸ = ?",
+      "options": ["128", "256", "512", "1024"],
+      "correct": 1
+    },
+    {
+      "id": 41,
+      "difficulty": "hard",
+      "text": "Следующее число: 2, 6, 18, 54, ...",
+      "options": ["108", "162", "108", "216"],
+      "correct": 1
+    },
+    {
+      "id": 42,
+      "difficulty": "hard",
+      "text": "Найдите x: x² − 9 = 0, x > 0",
+      "options": ["x = 2", "x = 3", "x = 4", "x = 9"],
+      "correct": 1
+    },
+    {
+      "id": 43,
+      "difficulty": "hard",
+      "text": "Если A > B и B > C, то верно ли A > C?",
+      "options": ["Нет", "Да", "Иногда", "Невозможно определить"],
+      "correct": 1
+    },
+    {
+      "id": 44,
+      "difficulty": "hard",
+      "text": "Следующее число: 1, 4, 9, 16, ...",
+      "options": ["20", "24", "25", "36"],
+      "correct": 2
+    },
+    {
+      "id": 45,
+      "difficulty": "hard",
+      "text": "Решите систему: x + y = 10, x − y = 4. Найдите x.",
+      "options": ["x = 5", "x = 6", "x = 7", "x = 8"],
+      "correct": 2
+    },
+    {
+      "id": 46,
+      "difficulty": "hard",
+      "text": "Следующее число: 3, 5, 8, 13, 21, ...",
+      "options": ["29", "33", "34", "36"],
+      "correct": 2
+    },
+    {
+      "id": 47,
+      "difficulty": "hard",
+      "text": "Найдите x: 2x² = 50, x > 0",
+      "options": ["x = 4", "x = 5", "x = 6", "x = 10"],
+      "correct": 1
+    },
+    {
+      "id": 48,
+      "difficulty": "hard",
+      "text": "Каково наименьшее простое число больше 30?",
+      "options": ["31", "33", "37", "41"],
+      "correct": 0
+    },
+    {
+      "id": 49,
+      "difficulty": "hard",
+      "text": "Следующее число: 1, 1, 2, 3, 5, 8, ...",
+      "options": ["11", "12", "13", "14"],
+      "correct": 2
+    },
+    {
+      "id": 50,
+      "difficulty": "hard",
+      "text": "Решите систему: 2x + y = 7, x − y = 2. Найдите y.",
+      "options": ["y = 0", "y = 1", "y = 2", "y = 3"],
+      "correct": 3
+    },
+    {
+      "id": 51,
+      "difficulty": "hard",
+      "text": "Если n! = 120, то n = ?",
+      "options": ["4", "5", "6", "7"],
+      "correct": 1
+    },
+    {
+      "id": 52,
+      "difficulty": "hard",
+      "text": "Следующее число: 2, 3, 5, 7, 11, ...",
+      "options": ["12", "13", "15", "17"],
+      "correct": 1
+    },
+    {
+      "id": 53,
+      "difficulty": "hard",
+      "text": "Найдите x: log₂(x) = 4",
+      "options": ["x = 8", "x = 16", "x = 32", "x = 64"],
+      "correct": 1
+    },
+    {
+      "id": 54,
+      "difficulty": "hard",
+      "text": "Сумма углов пятиугольника = ?",
+      "options": ["360°", "450°", "540°", "720°"],
+      "correct": 2
+    },
+    {
+      "id": 55,
+      "difficulty": "hard",
+      "text": "Следующее число: 0, 1, 3, 6, 10, ...",
+      "options": ["13", "14", "15", "16"],
+      "correct": 2
+    },
+    {
+      "id": 56,
+      "difficulty": "hard",
+      "text": "Найдите x: x² + 2x − 8 = 0, x > 0",
+      "options": ["x = 1", "x = 2", "x = 3", "x = 4"],
+      "correct": 1
+    },
+    {
+      "id": 57,
+      "difficulty": "hard",
+      "text": "Сколько диагоналей у шестиугольника?",
+      "options": ["6", "8", "9", "12"],
+      "correct": 2
+    },
+    {
+      "id": 58,
+      "difficulty": "hard",
+      "text": "Следующее число: 100, 50, 25, 12.5, ...",
+      "options": ["5", "6", "6.25", "7.5"],
+      "correct": 2
+    },
+    {
+      "id": 59,
+      "difficulty": "hard",
+      "text": "Решите систему: x + y = 8, xy = 15. Найдите большее из чисел.",
+      "options": ["4", "5", "6", "7"],
+      "correct": 1
+    },
+    {
+      "id": 60,
+      "difficulty": "hard",
+      "text": "Чему равно 0! (ноль факториал)?",
+      "options": ["0", "1", "2", "Не определено"],
+      "correct": 1
+    }
+  ]
+}
