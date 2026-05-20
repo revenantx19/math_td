@@ -1,5 +1,3 @@
-"""systems/score_manager.py — Подсчёт очков и сохранение рекордов в SQLite."""
-
 import sqlite3
 import datetime
 from constants import (
@@ -11,10 +9,8 @@ from constants import (
 
 
 class ScoreManager:
-    """Управляет подсчётом очков и хранением результатов в базе данных."""
 
     def __init__(self) -> None:
-        """Инициализирует менеджер и создаёт таблицу, если она не существует."""
         self.kills: int = 0
         self.correct_answers: int = 0
         self.total_answers: int = 0
@@ -23,7 +19,6 @@ class ScoreManager:
         self._setup_db()
 
     def _setup_db(self) -> None:
-        """Создаёт файл БД и таблицу scores, если ещё нет."""
         try:
             conn = sqlite3.connect(DB_PATH)
             conn.execute("""
@@ -33,43 +28,39 @@ class ScoreManager:
                     score INTEGER NOT NULL,
                     correct_answers INTEGER NOT NULL,
                     total_answers INTEGER NOT NULL,
-                    date TEXT NOT NULL
+                    date TEXT NOT NULL,
+                    player_name TEXT DEFAULT 'Игрок'
                 )
             """)
+            try:
+                conn.execute(
+                    "ALTER TABLE scores ADD COLUMN player_name TEXT DEFAULT 'Игрок'"
+                )
+            except sqlite3.OperationalError:
+                pass
             conn.commit()
             conn.close()
         except sqlite3.Error as e:
             print(f"[ScoreManager] Ошибка инициализации БД: {e}")
 
     def calculate_score(self) -> int:
-        """Вычисляет итоговые очки по формуле из ТЗ.
-
-        Returns:
-            Итоговое количество очков.
-        """
         return (
             self.kills * SCORE_PER_KILL
             + self.correct_answers * SCORE_PER_CORRECT
             + self.lives_remaining * SCORE_PER_LIFE
         )
 
-    def save_score(self, level: int) -> int:
-        """Сохраняет результат в базу данных.
-
-        Args:
-            level: Номер пройденного уровня.
-
-        Returns:
-            Итоговые очки.
-        """
+    def save_score(self, level: int, player_name: str = "Игрок") -> int:
         score = self.calculate_score()
         date_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
         try:
             conn = sqlite3.connect(DB_PATH)
             conn.execute(
-                "INSERT INTO scores (level, score, correct_answers, total_answers, date) "
-                "VALUES (?, ?, ?, ?, ?)",
-                (level, score, self.correct_answers, self.total_answers, date_str),
+                "INSERT INTO scores "
+                "(level, score, correct_answers, total_answers, date, player_name) "
+                "VALUES (?, ?, ?, ?, ?, ?)",
+                (level, score, self.correct_answers, self.total_answers,
+                 date_str, player_name),
             )
             conn.commit()
             conn.close()
@@ -77,20 +68,24 @@ class ScoreManager:
             print(f"[ScoreManager] Ошибка записи результата: {e}")
         return score
 
+    def is_top_score(self, score: int, limit: int = 10) -> bool:
+        try:
+            conn = sqlite3.connect(DB_PATH)
+            cursor = conn.execute(
+                "SELECT COUNT(*) FROM scores WHERE score > ?", (score,)
+            )
+            count = cursor.fetchone()[0]
+            conn.close()
+            return count < limit
+        except sqlite3.Error:
+            return True
+
     def get_top_scores(self, limit: int = 10) -> list[dict]:
-        """Возвращает топ результатов из базы данных.
-
-        Args:
-            limit: Максимальное количество записей.
-
-        Returns:
-            Список словарей с полями: level, score, correct_answers, total_answers, date.
-        """
         results = []
         try:
             conn = sqlite3.connect(DB_PATH)
             cursor = conn.execute(
-                "SELECT level, score, correct_answers, total_answers, date "
+                "SELECT level, score, correct_answers, total_answers, date, player_name "
                 "FROM scores ORDER BY score DESC LIMIT ?",
                 (limit,),
             )
@@ -101,6 +96,7 @@ class ScoreManager:
                     "correct_answers": row[2],
                     "total_answers": row[3],
                     "date": row[4],
+                    "player_name": row[5] or "Игрок",
                 })
             conn.close()
         except sqlite3.Error as e:
@@ -108,11 +104,6 @@ class ScoreManager:
         return results
 
     def get_stats(self) -> dict:
-        """Возвращает общую статистику по всем играм.
-
-        Returns:
-            Словарь с ключами: total_games, best_score, avg_accuracy.
-        """
         stats = {"total_games": 0, "best_score": 0, "avg_accuracy": 0.0}
         try:
             conn = sqlite3.connect(DB_PATH)

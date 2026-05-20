@@ -1,17 +1,13 @@
-"""main.py — Точка входа в игру MathTD — Защита разума."""
-
 import os
 import arcade
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_TITLE, FPS
 
 
 def _ensure_data_dir() -> None:
-    """Создаёт директорию data/, если она не существует."""
     os.makedirs("data", exist_ok=True)
 
 
 def main() -> None:
-    """Инициализирует окно и запускает игру."""
     _ensure_data_dir()
 
     window = arcade.Window(SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_TITLE)

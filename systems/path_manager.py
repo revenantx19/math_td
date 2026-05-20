@@ -1,188 +1,22 @@
-"""systems/path_manager.py — Генерация и хранение маршрутов врагов для каждого уровня."""
-
-from constants import TILE_SIZE
-
-
-# Маршруты хранятся как список координат в пикселях.
-# Карты генерируются программно (без .tmx файлов).
-# Каждый маршрут — 20+ точек для интересного геймплея.
-
-def _tiles_to_px(tiles: list[tuple[int, int]]) -> list[tuple[float, float]]:
-    """Конвертирует координаты в тайлах в пиксели (центр тайла).
-
-    Args:
-        tiles: Список (col, row) в тайловых координатах.
-
-    Returns:
-        Список (x, y) в пикселях.
-    """
-    return [
-        (col * TILE_SIZE + TILE_SIZE / 2, row * TILE_SIZE + TILE_SIZE / 2)
-        for col, row in tiles
-    ]
-
-
-# Маршруты врагов для каждого уровня в тайловых координатах (col, row).
-# Начало — точка спавна, конец — ядро знаний.
-
-_PATH_TILES = {
-    # Уровень 1: S-образный путь
-    1: [
-        (0, 6), (1, 6), (2, 6), (3, 6), (4, 6),
-        (4, 5), (4, 4), (4, 3),
-        (5, 3), (6, 3), (7, 3), (8, 3), (9, 3), (10, 3),
-        (10, 4), (10, 5), (10, 6), (10, 7), (10, 8),
-        (11, 8), (12, 8), (13, 8), (14, 8), (15, 8),
-        (15, 7), (15, 6), (15, 5),
-        (16, 5), (17, 5), (18, 5), (19, 5), (20, 5), (21, 5),
-    ],
-    # Уровень 2: более длинный путь с поворотами
-    2: [
-        (0, 10), (1, 10), (2, 10), (3, 10), (4, 10),
-        (4, 9), (4, 8), (4, 7), (4, 6),
-        (5, 6), (6, 6), (7, 6), (8, 6),
-        (8, 5), (8, 4), (8, 3), (8, 2),
-        (9, 2), (10, 2), (11, 2), (12, 2), (13, 2),
-        (13, 3), (13, 4), (13, 5), (13, 6), (13, 7),
-        (14, 7), (15, 7), (16, 7), (17, 7),
-        (17, 6), (17, 5), (17, 4),
-        (18, 4), (19, 4), (20, 4), (21, 4), (22, 4), (23, 4), (24, 4), (25, 4),
-    ],
-    # Уровень 3: спиральный длинный путь
-    3: [
-        (0, 14), (1, 14), (2, 14), (3, 14), (4, 14), (5, 14),
-        (5, 13), (5, 12), (5, 11), (5, 10),
-        (6, 10), (7, 10), (8, 10), (9, 10), (10, 10), (11, 10), (12, 10),
-        (12, 9), (12, 8), (12, 7), (12, 6),
-        (11, 6), (10, 6), (9, 6), (8, 6), (7, 6),
-        (7, 5), (7, 4), (7, 3),
-        (8, 3), (9, 3), (10, 3), (11, 3), (12, 3), (13, 3), (14, 3), (15, 3),
-        (15, 4), (15, 5), (15, 6), (15, 7), (15, 8), (15, 9), (15, 10),
-        (16, 10), (17, 10), (18, 10), (19, 10), (20, 10),
-        (20, 9), (20, 8), (20, 7),
-        (21, 7), (22, 7), (23, 7), (24, 7), (25, 7), (26, 7), (27, 7), (28, 7), (29, 7),
-    ],
-}
-
-# Слоты для башен (col, row) для каждого уровня
-_SLOT_TILES = {
-    1: [
-        (2, 4), (2, 8), (6, 5), (8, 5), (6, 1), (12, 6),
-        (12, 10), (17, 3), (17, 7), (19, 3), (19, 7),
-    ],
-    2: [
-        (2, 12), (6, 4), (6, 8), (10, 4), (10, 8),
-        (11, 5), (15, 5), (15, 9), (19, 6), (21, 6),
-        (23, 2), (23, 6), (3, 8),
-    ],
-    3: [
-        (3, 12), (3, 16), (9, 8), (9, 12), (11, 4),
-        (13, 8), (13, 12), (17, 4), (17, 8), (19, 5),
-        (22, 5), (22, 9), (25, 9), (27, 9),
-    ],
-}
-
-# Размеры карт (ширина, высота в тайлах) для каждого уровня
-MAP_TILE_SIZES = {
-    1: (22, 14),
-    2: (26, 16),
-    3: (30, 18),
-}
-
-# Названия уровней
-LEVEL_NAMES = {
-    1: "Лесная поляна",
-    2: "Пустыня",
-    3: "Вулкан",
-}
-
-# Цвета фона для каждого уровня (земля, путь)
-LEVEL_COLORS = {
-    1: {"ground": (100, 160, 60), "path": (180, 140, 90), "decor": (60, 120, 30)},
-    2: {"ground": (200, 170, 100), "path": (220, 190, 130), "decor": (160, 130, 70)},
-    3: {"ground": (80, 50, 40), "path": (150, 80, 50), "decor": (100, 40, 20)},
-}
+from constants import HUD_BOTTOM_HEIGHT
 
 
 class PathManager:
-    """Управляет маршрутами врагов и слотами башен для каждого уровня."""
 
-    def get_path(self, level: int) -> list[tuple[float, float]]:
-        """Возвращает маршрут врагов в пиксельных координатах.
+    def load_from_tilemap(self, tile_map) -> list[tuple[float, float]]:
+        obj_list = tile_map.object_lists.get("waypoints", [])
+        if not obj_list:
+            return []
 
-        Args:
-            level: Номер уровня (1–3).
+        waypoints: list[tuple[int, float, float]] = []
 
-        Returns:
-            Список (x, y) — точки пути от спавна до ядра.
-        """
-        tiles = _PATH_TILES.get(level, _PATH_TILES[1])
-        return _tiles_to_px(tiles)
+        for obj in obj_list:
+            order = int(obj.properties.get("order", 0))
+            if isinstance(obj.shape, (list, tuple)) and len(obj.shape) >= 2:
+                tx, ty = obj.shape[0], obj.shape[1]
+            else:
+                continue
+            waypoints.append((order, float(tx), float(ty) + HUD_BOTTOM_HEIGHT))
 
-    def get_slots(self, level: int) -> list[tuple[float, float]]:
-        """Возвращает позиции слотов башен в пиксельных координатах.
-
-        Args:
-            level: Номер уровня (1–3).
-
-        Returns:
-            Список (x, y) — позиции слотов.
-        """
-        tiles = _SLOT_TILES.get(level, _SLOT_TILES[1])
-        return _tiles_to_px(tiles)
-
-    def get_spawn_point(self, level: int) -> tuple[float, float]:
-        """Возвращает точку спавна врагов.
-
-        Args:
-            level: Номер уровня.
-
-        Returns:
-            (x, y) точка спавна.
-        """
-        path = self.get_path(level)
-        return path[0]
-
-    def get_core_point(self, level: int) -> tuple[float, float]:
-        """Возвращает точку ядра знаний (конец пути).
-
-        Args:
-            level: Номер уровня.
-
-        Returns:
-            (x, y) точка ядра.
-        """
-        path = self.get_path(level)
-        return path[-1]
-
-    def get_map_size_px(self, level: int) -> tuple[int, int]:
-        """Возвращает размер карты в пикселях.
-
-        Args:
-            level: Номер уровня.
-
-        Returns:
-            (width, height) в пикселях.
-        """
-        w, h = MAP_TILE_SIZES.get(level, (22, 14))
-        from constants import TILE_SIZE
-        return w * TILE_SIZE, h * TILE_SIZE
-
-    def get_path_tiles(self, level: int) -> set[tuple[int, int]]:
-        """Возвращает множество тайловых координат пути (для отрисовки карты).
-
-        Args:
-            level: Номер уровня.
-
-        Returns:
-            Множество (col, row) тайлов пути.
-        """
-        return set(_PATH_TILES.get(level, _PATH_TILES[1]))
-
-    def get_level_name(self, level: int) -> str:
-        """Возвращает название уровня."""
-        return LEVEL_NAMES.get(level, f"Уровень {level}")
-
-    def get_level_colors(self, level: int) -> dict:
-        """Возвращает цветовую схему уровня."""
-        return LEVEL_COLORS.get(level, LEVEL_COLORS[1])
+        waypoints.sort(key=lambda w: w[0])
+        return [(x, y) for _, x, y in waypoints]

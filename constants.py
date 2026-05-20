@@ -1,24 +1,20 @@
-# constants.py — Все константы игры MathTD
-
-# Экран
 SCREEN_WIDTH = 1280
 SCREEN_HEIGHT = 720
 SCREEN_TITLE = "MathTD — Защита разума"
 FPS = 60
 
-# Тайлы
-TILE_SIZE = 64
-TILE_SCALING = 1.0
+HUD_TOP_HEIGHT = 60
+HUD_BOTTOM_HEIGHT = 75
 
-# Игрок
-STARTING_LIVES = 20
+TILE_SIZE = 64
+
+STARTING_LIVES = 10
 STARTING_MONEY = 100
 
-# Башни (стоимость, урон, радиус, скорострельность в секундах)
 TOWER_STATS = {
     "calculator": {
-        "cost": 25,
-        "damage": 10,
+        "cost": 30,
+        "damage": 8,
         "range": 150,
         "fire_rate": 0.8,
         "name": "Калькулятор",
@@ -26,73 +22,70 @@ TOWER_STATS = {
         "symbol": "÷",
     },
     "protractor": {
-        "cost": 35,
-        "damage": 5,
-        "range": 120,
-        "fire_rate": 1.2,
+        "cost": 40,
+        "damage": 4,
+        "range": 130,
+        "fire_rate": 1.0,
         "name": "Транспортир",
         "slow_factor": 0.5,
         "color": (60, 179, 113),
         "symbol": "∠",
     },
     "compass": {
-        "cost": 50,
-        "damage": 15,
-        "range": 100,
+        "cost": 55,
+        "damage": 12,
+        "range": 110,
         "fire_rate": 1.5,
         "name": "Циркуль",
-        "aoe_radius": 60,
+        "aoe_radius": 55,
         "color": (218, 165, 32),
         "symbol": "⊙",
     },
     "logarithm": {
-        "cost": 70,
-        "damage": 40,
-        "range": 200,
-        "fire_rate": 3.0,
+        "cost": 75,
+        "damage": 30,
+        "range": 190,
+        "fire_rate": 2.5,
         "name": "Логарифм",
         "color": (148, 0, 211),
         "symbol": "ln",
     },
 }
 
-# Улучшения
 UPGRADE_MULTIPLIER = 1.5
 UPGRADE_COST_MULTIPLIER = 1.8
 
-# Враги (HP, скорость в пикселях/сек, награда за убийство)
 ENEMY_STATS = {
     "bug": {
-        "hp": 50,
-        "speed": 60,
+        "hp": 60,
+        "speed": 55,
         "reward": 10,
         "name": "Баг",
         "color": (220, 50, 50),
     },
     "glitch": {
-        "hp": 30,
-        "speed": 120,
-        "reward": 15,
+        "hp": 35,
+        "speed": 110,
+        "reward": 12,
         "name": "Глитч",
         "color": (255, 165, 0),
     },
     "virus": {
-        "hp": 150,
+        "hp": 180,
         "speed": 35,
-        "reward": 25,
+        "reward": 20,
         "name": "Вирус",
         "color": (128, 0, 128),
     },
     "boss": {
-        "hp": 500,
-        "speed": 30,
-        "reward": 100,
+        "hp": 600,
+        "speed": 28,
+        "reward": 70,
         "name": "Босс",
         "color": (139, 0, 0),
     },
 }
 
-# Волны для каждого уровня
 WAVES = {
     1: [
         {"enemies": [("bug", 8)], "delay": 1.0},
@@ -116,33 +109,25 @@ WAVES = {
     ],
 }
 
-# Частицы
 PARTICLE_COUNT_EXPLOSION = 20
 PARTICLE_LIFETIME = 0.8
 
-# Камера
-CAMERA_SPEED = 5.0
 CAMERA_SCROLL_SPEED = 8.0
 
-# Снаряды
+MAP_TILE_SCALING = 1.0
+
 PROJECTILE_SPEED = 400
 
-# Слой замедления
 SLOW_DURATION = 2.0
 
-# Интервал между волнами (секунды)
 WAVE_PAUSE_DURATION = 5.0
 
-# Возврат денег при продаже башни
 SELL_REFUND = 0.5
 
-# Таймер ответа на вопрос
 QUIZ_TIME_LIMIT = 15.0
 
-# Сложность вопросов по уровням
 LEVEL_DIFFICULTY = {1: "easy", 2: "medium", 3: "hard"}
 
-# Цвета для UI
 COLOR_LIVES = (220, 50, 50)
 COLOR_MONEY = (255, 215, 0)
 COLOR_HUD_BG = (20, 20, 40, 200)
@@ -154,24 +139,43 @@ COLOR_WHITE = (255, 255, 255)
 COLOR_BLACK = (0, 0, 0)
 COLOR_DARK_BG = (15, 15, 30)
 
-# Размер слота башни
 TOWER_SLOT_RADIUS = 28
 
-# Формула очков
 SCORE_PER_KILL = 10
 SCORE_PER_CORRECT = 5
 SCORE_PER_LIFE = 20
 
-# Пути к файлам данных
 DB_PATH = "data/scores.db"
 QUESTIONS_PATH = "data/questions.json"
 
-# Размеры карт (в тайлах)
-MAP_SIZES = {
-    1: (22, 14),
-    2: (26, 16),
-    3: (30, 18),
+TOWER_SPRITES = {
+    "calculator": "assets/sprites/towers/tower_calculator.png",
+    "protractor": "assets/sprites/towers/tower_protractor.png",
+    "compass":    "assets/sprites/towers/tower_compass.png",
+    "logarithm":  "assets/sprites/towers/tower_logarithm.png",
 }
 
-# Слой сложности для улучшений
+ENEMY_SPRITES = {
+    "bug":    "assets/sprites/enemies/enemy_bug.png",
+    "glitch": "assets/sprites/enemies/enemy_glitch.png",
+    "virus":  "assets/sprites/enemies/enemy_virus.png",
+    "boss":   "assets/sprites/enemies/enemy_boss.png",
+}
+
+PROJECTILE_SPRITES = {
+    "calculator": "assets/sprites/projectiles/proj_blue.png",
+    "protractor": "assets/sprites/projectiles/proj_green.png",
+    "compass":    "assets/sprites/projectiles/proj_gold.png",
+    "logarithm":  "assets/sprites/projectiles/proj_purple.png",
+}
+
+CORE_SPRITE = "assets/sprites/core/core_knowledge.png"
+
+TOWER_DISPLAY_SIZE = 64
+ENEMY_DISPLAY_SIZE = 32
+BOSS_DISPLAY_SIZE = 48
+PROJECTILE_DISPLAY_SIZE = 28
+CORE_DISPLAY_SIZE = 80
+PANEL_ICON_SIZE = 40
+
 DIFFICULTY_ORDER = ["easy", "medium", "hard"]
